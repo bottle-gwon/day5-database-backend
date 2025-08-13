@@ -19,7 +19,7 @@ export const getAll = async (req, res) => {
 }
 
 export const getOne = async (req, res) => {
-const id = Number(req.params.id);
+    const id = Number(req.params.id);
     if (!id) return res.status(404).json({ error: "Not Found" });
 
     try {
