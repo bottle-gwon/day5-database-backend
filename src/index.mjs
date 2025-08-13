@@ -8,6 +8,7 @@ import { postRouter } from "./feature/post/router.mjs";
 import { likeRouter } from "./feature/like/router.mjs";
 import {
   commentCreateRouter,
+  commentDeleteRouter,
   commentGetRouter,
 } from "./feature/comment/router.mjs";
 
@@ -40,6 +41,7 @@ app.use(
   morgan(":method :url :status :res[content-length] - :response-time ms"),
 );
 
+app.delete("/film/post/comment/:commentId/customer/:customerId", commentDeleteRouter)
 app.get("/film/post/:postId/comment", commentGetRouter);
 app.post("/film/post/:postId/comment", commentCreateRouter);
 app.use("/film/post/like", likeRouter);

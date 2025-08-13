@@ -1,5 +1,6 @@
+import { PrismaClientKnownRequestError, PrismaClientValidationError } from "@prisma/client/runtime/library";
 import getPageStartEnd from "../../util/getPageStartEnd.mjs";
-import { commentCreate, commentFindMany } from "./model.mjs";
+import { commentCreate, commentDelete, commentFindMany } from "./model.mjs";
 
 export const getAll = async (req, res) => {
     const limit = req.query.limit || 10;
@@ -34,5 +35,29 @@ export const createOne = async (req, res) => {
         return res.status(200).json({ data: result });
     } catch (e) {
         return res.status(400).json({ error: e.stack });
+    }
+};
+
+export const deleteOne = async (req, res) => {
+    const comment_id = Number(req.params.commentId);
+    const customer_id = Number(req.params.customerId);
+    if (!comment_id || !customer_id)
+        return res.status(400).json({ error: "Bad Request" });
+
+    const comment = {
+        comment_id,
+        customer_id,
+    };
+
+    try {
+        const result = await commentDelete(comment);
+        return res.status(200).json({ data: result });
+    } catch (e) {
+        if (
+        e instanceof PrismaClientKnownRequestError ||
+        e instanceof PrismaClientValidationError
+        )
+        return res.status(400).json({ error: e.stack });
+        return res.status(500).json({ error: e.stack });
     }
 };
